@@ -242,6 +242,22 @@ figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
 .car.cr img{aspect-ratio:3/4;object-fit:cover;object-position:top}
 .car.cr h4{margin:10px 0 2px;font-size:16px}.car.cr p{margin:0;font-size:14px;color:var(--mut)}
 </style>
+<style>
+#projets{color-scheme:dark;background:var(--bg);color:var(--ink);position:relative}
+#projets .laptop .scr{background:#1F4A38}
+#projets .car.dk .tr img{border-color:#F7F4D5;border-width:clamp(4px,.6vw,7px)}
+#projets .car .nav button{background:transparent}
+.car.cr .sbox{aspect-ratio:3/4;overflow-y:auto;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.25);scrollbar-width:thin;scrollbar-color:#D3968C transparent;background:#fff}
+.car.cr .sbox img{aspect-ratio:auto!important;object-fit:initial!important;height:auto;box-shadow:none;border-radius:0}
+.car.cr .sbox:focus-visible{outline:3px solid var(--rose)}
+.full{margin-top:8px;background:var(--rose);color:#0A3323;border:0;border-radius:99px;padding:7px 14px;font:600 13px Archivo,sans-serif;cursor:pointer;min-height:36px}
+.full:hover,.full:focus-visible{background:#F3D9D2;outline:none}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(6,34,24,.94);display:none;overflow-y:auto;padding:60px 16px 40px}
+#lb.on{display:block}
+#lb img{max-width:min(920px,100%);margin:0 auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lb button{position:fixed;top:14px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid #D3968C;background:#0A3323;color:#F7F4D5;font-size:22px;cursor:pointer}
+#lb p{position:fixed;top:22px;left:20px;margin:0;color:#F3D9D2;font-size:14px}
+</style>
 <section id="projets" class="band"><div class="wrap">
 <div class="intro"><h2>Projets</h2><span class="script">une sélection</span>
 <p>Pour chaque projet : la question de départ, ce que j’ai fait concrètement, ce que les données ont montré, et les outils utilisés. Les captures viennent de nos rendus.</p></div>
@@ -503,9 +519,10 @@ figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
 <div class="pj" style="display:block">
 <h3><span class="script">rendre l’info lisible</span>Communication visuelle</h3>
 <div class="crea">
-<figure><img src="img/com-infographie.jpg" alt="Infographie sur l’histoire de la pensée économique"><h4>Infographie</h4><p>L’histoire de la pensée économique en un visuel.</p></figure>
-<figure><img src="img/com-affiche.jpg" alt="Affiche de présentation du BUT Science des Données"><h4>Affiche BUT SD</h4><p>Pour présenter la formation lors des forums.</p></figure>
-<figure><img src="img/com-fij.jpg" alt="Datavisualisation sur les habitudes de jeu des visiteurs du Festival International des Jeux"><h4>Dataviz FIJ</h4><p>Les visiteurs du Festival International des Jeux.</p></figure>
+<figure><div class="sbox" tabindex="0" aria-label="Infographie, faire défiler"><img src="img/info-eco.jpg" alt="Infographie sur l’histoire de la pensée économique, des mercantilistes à l’économie comportementale"></div><button class="full" data-src="img/info-eco.jpg" data-alt="Infographie : l’histoire de la pensée économique">↕ Voir en entier</button><h4>Infographie économie</h4><p>L’histoire de la pensée économique, des mercantilistes à l’économie comportementale. Avec Alysée.</p></figure>
+<figure><div class="sbox" tabindex="0" aria-label="Infographie, faire défiler"><img src="img/info-fij.jpg" alt="Infographie bilan du Festival International des Jeux de Cannes : profil des visiteurs, séjour, satisfaction et attentes"></div><button class="full" data-src="img/info-fij.jpg" data-alt="Infographie : le bilan du Festival International des Jeux">↕ Voir en entier</button><h4>Infographie FIJ</h4><p>Le bilan du Festival International des Jeux de Cannes : qui vient, comment, et ce qu’ils en pensent. Avec Alysée.</p></figure>
+<figure><div class="sbox" tabindex="0" aria-label="Affiche, faire défiler"><img src="img/affiche-maryam.jpg" alt="Affiche façon une de journal : Maryam is the main character in her own story"></div><button class="full" data-src="img/affiche-maryam.jpg" data-alt="Affiche : Maryam is the main character">↕ Voir en entier</button><h4>Affiche « main character »</h4><p>Mon portrait façon une de journal, entre l’Espagne et le Maroc.</p></figure>
+<figure><div class="sbox" tabindex="0" aria-label="Affiche, faire défiler"><img src="img/com-affiche.jpg" alt="Affiche de présentation du BUT Science des Données"></div><button class="full" data-src="img/com-affiche.jpg" data-alt="Affiche BUT Science des Données">↕ Voir en entier</button><h4>Affiche BUT SD</h4><p>Pour présenter la formation lors des forums.</p></figure>
 <figure><img src="img/com-site.jpg" alt="Maquette d’une boutique de bijoux en ligne"><h4>Site web</h4><p>Maquette de boutique en HTML, CSS et JS.</p></figure>
 </div>
 <p style="margin-top:22px;color:var(--mut)">Et aussi : un audit des réseaux sociaux du BUT SD (Instagram, LinkedIn, YouTube), avec des propositions de contenus, en groupe.</p>
@@ -697,6 +714,15 @@ const onS=()=>{tk=false;const y=scrollY,H=innerHeight;
 };
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 })();
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Visuel en entier"><p>Fais défiler vers le bas ↓</p><button type="button" aria-label="Fermer">✕</button><img alt=""></div>
+<script>
+(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img');let last;
+const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus()};
+document.querySelectorAll('.full').forEach(b=>b.addEventListener('click',()=>{last=b;im.src=b.dataset.src;im.alt=b.dataset.alt;lb.scrollTop=0;lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('button').focus()}));
+lb.querySelector('button').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});})();
 </script>
 </body>
 </html>
