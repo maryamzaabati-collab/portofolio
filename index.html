@@ -766,9 +766,9 @@ document.querySelectorAll('.rail figure').forEach((e,i)=>{e.classList.add('rv','
 add('.eng article','',3);add('.tl li','',3);add('#contact img','z');add('#contact li','',3);
 const els=document.querySelectorAll('.rv');
 if(calm){els.forEach(e=>e.classList.add('in'));return}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>0)e.target.classList.remove('in')}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
 els.forEach(e=>{if(!e.closest('.rail'))io.observe(e)});
-const rl=document.getElementById('rail');if(rl)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){rl.querySelectorAll('figure').forEach(f=>f.classList.add('in'));o.disconnect()}}),{threshold:.15}).observe(rl);
+const rl=document.getElementById('rail');if(rl)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)rl.querySelectorAll('figure').forEach(f=>f.classList.add('in'));else if(e.boundingClientRect.top>0)rl.querySelectorAll('figure').forEach(f=>f.classList.remove('in'))}),{threshold:.15}).observe(rl);
 const h1=document.querySelector('#top h1'),who=document.querySelector('#top .who'),cut=document.querySelector('#top .cut'),prog=document.getElementById('prog');
 const decos=[...document.querySelectorAll('.dc')];
 let tk=false;
