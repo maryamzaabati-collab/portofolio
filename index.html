@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F7F4D5,#0B2A1E);--paper:light-dark(#ECEDC8,#12382A);--ink:light-dark(#0A3323,#F7F4D5);--mut:light-dark(#3E5446,#C9D3BC);--red:light-dark(#4F6B2F,#B9CC8E);--gold:#D3968C;--sage:#839958;--teal:light-dark(#2F5D3A,#B9CC8E);--line:light-dark(#DCDDB6,#1F4A38);--night:#0A3323;--mid:#105666;--rose:#D3968C;--cream:#F7F4D5}
+:root{color-scheme:light;--bg:light-dark(#F7F4D5,#0B2A1E);--paper:light-dark(#ECEDC8,#12382A);--ink:light-dark(#0A3323,#F7F4D5);--mut:light-dark(#3E5446,#C9D3BC);--red:light-dark(#4F6B2F,#B9CC8E);--gold:#D3968C;--sage:#839958;--teal:light-dark(#2F5D3A,#B9CC8E);--line:light-dark(#DCDDB6,#1F4A38);--night:#0A3323;--mid:#105666;--rose:#D3968C;--cream:#F7F4D5}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -98,7 +98,7 @@ section,footer{overflow-x:clip}
 <div id="prog" aria-hidden="true"></div>
 <header><nav aria-label="Menu">
 <a class="logo" href="#top">Maryam</a>
-<a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#regards">Regards</a><a href="#contact">Contact</a>
+<a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#engagements">Engagements</a><a href="#regards">Regards</a><a href="#contact">Contact</a>
 </nav></header>
 
 <style>
@@ -514,6 +514,32 @@ figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
 </div></section>
 
 <style>
+#engagements{position:relative;overflow:hidden;background:var(--paper)}
+#engagements .hd{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
+#engagements h2{font-size:clamp(56px,8vw,112px)}
+#engagements .script{font-size:clamp(46px,5.5vw,76px);color:#5E7238}
+#engagements .hd p{flex-basis:100%;color:var(--mut);max-width:62ch;margin:10px 0 0}
+.eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:34px}
+.eng article{background:var(--bg);border:1px solid var(--line);border-radius:999px 999px 18px 18px;padding:46px 24px 26px;text-align:center;position:relative;box-shadow:0 10px 26px rgba(10,51,35,.08)}
+.eng article::before{content:"✦";position:absolute;top:16px;left:50%;transform:translateX(-50%);color:var(--rose);font-size:18px}
+.eng .when{display:inline-block;background:var(--night);color:#F7F4D5;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.eng .when.now{background:var(--sage);color:#0A3323}
+.eng h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:4px}
+.eng .role{font-family:'Mrs Saint Delafield',cursive;color:#B86F66;font-size:34px;line-height:1.1;margin:0 0 10px}
+.eng p{margin:0;color:var(--mut);font-size:15.5px}
+@media(max-width:820px){.eng{grid-template-columns:1fr}}
+</style>
+<section id="engagements" class="band"><div class="wrap">
+<div class="hd"><h2>Engagements</h2><span class="script">en dehors des cours</span>
+<p>Les associations dans lesquelles je m’investis, parce qu’aider les autres compte autant pour moi que les données.</p></div>
+<div class="eng">
+<article><span class="when now">Aujourd’hui</span><h3>AFEV</h3><p class="role">marraine</p><p>J’accompagne un lycéen dans son parcours.</p></article>
+<article><span class="when now">Aujourd’hui</span><h3>ESN Nice</h3><p class="role">pôle événementiel</p><p>L’association des étudiants Erasmus : j’aide à organiser les événements pour les étudiants internationaux.</p></article>
+<article><span class="when">2022 – 2025</span><h3>Amnesty International</h3><p class="role">membre</p><p>Trois ans d’engagement pour la défense des droits humains.</p></article>
+</div>
+</div></section>
+
+<style>
 #regards{background:var(--night);color:#FFFFFF}
 #regards .hd{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
 #regards h2{font-size:clamp(56px,8vw,112px)}
@@ -653,7 +679,7 @@ add('.chap','l');
 document.querySelectorAll('.pj').forEach(p=>{const f=p.classList.contains('flip');const t=p.querySelector('.tx'),v=p.querySelector('.vis');if(t){t.classList.add('rv',f?'r':'l')}if(v){v.classList.add('rv',f?'l':'r');v.style.setProperty('--dl','.15s')}});
 add('.kpi > div','z',3);
 document.querySelectorAll('.rail figure').forEach((e,i)=>{e.classList.add('rv','tilt');e.style.setProperty('--rt',(i%2?-5:5)+'deg');e.style.setProperty('--dl',(i%4*0.1)+'s')});
-add('#contact img','z');add('#contact li','',3);
+add('.eng article','',3);add('#contact img','z');add('#contact li','',3);
 const els=document.querySelectorAll('.rv');
 if(calm){els.forEach(e=>e.classList.add('in'));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
