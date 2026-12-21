@@ -589,7 +589,7 @@ figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
 <figure><div class="sbox" tabindex="0" aria-label="Infographie, faire défiler"><img src="img/info-fij.jpg" alt="Infographie bilan du Festival International des Jeux de Cannes : profil des visiteurs, séjour, satisfaction et attentes"></div><button class="full" data-src="img/info-fij.jpg" data-alt="Infographie : le bilan du Festival International des Jeux">↕ Voir en entier</button><h4>Infographie FIJ</h4><p>Le bilan du Festival International des Jeux de Cannes : qui vient, comment, et ce qu’ils en pensent. Avec Alysée.</p></figure>
 <figure><div class="sbox" tabindex="0" aria-label="Affiche, faire défiler"><img src="img/affiche-maryam.jpg" alt="Affiche façon une de journal : Maryam is the main character in her own story"></div><button class="full" data-src="img/affiche-maryam.jpg" data-alt="Affiche : Maryam is the main character">↕ Voir en entier</button><h4>Affiche « main character »</h4><p>Mon portrait façon une de journal, entre l’Espagne et le Maroc.</p></figure>
 <figure><div class="sbox" tabindex="0" aria-label="Affiche, faire défiler"><img src="img/com-affiche.jpg" alt="Affiche de présentation du BUT Science des Données"></div><button class="full" data-src="img/com-affiche.jpg" data-alt="Affiche BUT Science des Données">↕ Voir en entier</button><h4>Affiche BUT SD</h4><p>Pour présenter la formation lors des forums.</p></figure>
-<figure><img src="img/com-site.jpg" alt="Maquette d’une boutique de bijoux en ligne"><h4>Site web</h4><p>Maquette de boutique en HTML, CSS et JS.</p></figure>
+<figure><img src="img/com-site.jpg" alt="Page d’accueil du site LUME, boutique de bijoux fictive"><button class="full site-open" type="button">▶ Ouvrir le site</button><h4>Site web LUME</h4><p>Une boutique de bijoux fictive codée en HTML, CSS et JS : filtres, recherche, fiche produit, panier avec code promo et profil.</p></figure>
 </div>
 <p style="margin-top:22px;color:var(--mut)">Et aussi : un audit des réseaux sociaux du BUT SD (Instagram, LinkedIn, YouTube), avec des propositions de contenus, en groupe.</p>
 </div>
@@ -784,6 +784,16 @@ const onS=()=>{tk=false;const y=scrollY,H=innerHeight;
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 })();
 </script>
+<style>
+#lbsite{position:fixed;inset:0;z-index:61;background:rgba(6,34,24,.95);display:none;padding:64px 16px 16px}
+#lbsite.on{display:flex;flex-direction:column}
+#lbsite iframe{flex:1;width:100%;max-width:1280px;margin:0 auto;border:0;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lbsite .bar{position:fixed;top:12px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#F3D9D2;font-size:14px}
+#lbsite .bar a{color:#F7F4D5}
+#lbsite button{width:46px;height:46px;border-radius:50%;border:1px solid #D3968C;background:#0A3323;color:#F7F4D5;font-size:20px;cursor:pointer}
+#lbsite button:hover,#lbsite button:focus-visible{background:#D3968C;color:#0A3323;outline:none}
+</style>
+<div id="lbsite" role="dialog" aria-modal="true" aria-label="Site LUME"><div class="bar"><span>LUME · projet étudiant, boutique fictive · <a href="lume/html/home.html" target="_blank" rel="noopener">ouvrir dans un nouvel onglet ↗</a></span><button type="button" aria-label="Fermer">✕</button></div><iframe title="Site LUME" loading="lazy"></iframe></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visuel en grand"><p class="hint">Fais défiler vers le bas ↓</p><button type="button" class="x" aria-label="Fermer">✕</button><button type="button" class="pv" aria-label="Précédent">←</button><button type="button" class="nx" aria-label="Suivant">→</button><img alt=""><p class="cap"></p></div>
 <script>
 (()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.cap'),pv=lb.querySelector('.pv'),nx=lb.querySelector('.nx');let last,list=[],k=0;
@@ -813,6 +823,12 @@ let down=false,x0,s0;tl.addEventListener('pointerdown',e=>{if(e.pointerType!=='m
 addEventListener('pointermove',e=>{if(down){tl.scrollLeft=s0-(e.clientX-x0)}});
 addEventListener('pointerup',()=>{if(down){down=false;tl.style.scrollSnapType='';tl.style.cursor=''}});
 })();
+</script>
+<script>
+(()=>{const w=document.getElementById('lbsite'),f=w.querySelector('iframe'),x=w.querySelector('button');let last;
+const close=()=>{w.classList.remove('on');document.body.style.overflow='';f.src='about:blank';if(last)last.focus()};
+document.querySelectorAll('.site-open').forEach(b=>b.addEventListener('click',()=>{last=b;f.src='lume/html/home.html';w.classList.add('on');document.body.style.overflow='hidden';x.focus()}));
+x.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('on'))close()});})();
 </script>
 </body>
 </html>

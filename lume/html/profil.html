@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUME – My Profile</title>
+  <link rel="stylesheet" href="../css/profil.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo"><a href="home.html"><img src="../image/logo.PNG" alt="LUME"></a></div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="subscription.html">Sign In</a>
+      <a href="profil.html">Profile</a>
+      <a href="panier.html" class="cart-icon"><img src="../image/logopanier.png" alt="Cart"></a>
+    </nav>
+  </header>
+
+  <div class="profil-hero">
+    <h1>My Profile</h1>
+    <p class="tagline">Manage your personal information</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="profil-container">
+
+    <div class="avatar-card">
+      <input type="file" id="profilePictureInput" accept="image/*" onchange="displayProfilePicture(this)">
+      <div class="avatar-wrapper" onclick="document.getElementById('profilePictureInput').click()">
+        <img id="profilePicture" src="../image/logo.PNG" alt="Profile picture">
+        <div class="avatar-overlay"><span>Change</span></div>
+      </div>
+      <p class="display-name" id="displayNamePreview">Your Name</p>
+      <p class="display-email" id="displayEmailPreview">your@email.com</p>
+      <span class="member-badge">✦ LUME Member</span>
+      <button class="delete-photo-btn" onclick="deleteProfilePicture()">Remove photo</button>
+    </div>
+
+    <div class="form-card">
+      <h2>My Information</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="displayName" placeholder="e.g. Sophie Martin"
+          oninput="document.getElementById('displayNamePreview').textContent = this.value || 'Your Name'">
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" id="email" placeholder="e.g. sophie@email.com"
+          oninput="document.getElementById('displayEmailPreview').textContent = this.value || 'your@email.com'">
+      </div>
+      <div class="form-actions">
+        <button class="save-btn" onclick="saveUserDetails()">Save changes</button>
+        <button class="back-btn" onclick="window.location.href='home.html'">← Back</button>
+      </div>
+      <p class="save-feedback" id="saveFeedback"></p>
+    </div>
+
+  </div>
+
+  <script src="../javascript/profil.js"></script>
+</body>
+</html>

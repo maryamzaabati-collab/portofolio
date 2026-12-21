@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUME – Jewelry Boutique</title>
+  <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+
+  <div id="promoPopup" class="promo-popup">
+    <span class="close" onclick="closePopup()">&times;</span>
+    <p>Use code <strong>LUME20</strong> for 20% off your order ✦</p>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <header>
+    <div class="logo"><a href="home.html"><img src="../image/logo.PNG" alt="LUME"></a></div>
+    <div class="search-wrapper">
+      <input type="text" placeholder="Search for a piece, a collection..." onkeyup="searchProducts()">
+    </div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="subscription.html">Sign In</a>
+      <a href="profil.html">Profile</a>
+      <a href="panier.html" class="cart-icon"><img src="../image/logopanier.png" alt="Cart"></a>
+    </nav>
+  </header>
+
+  <section class="filters">
+    <div class="filter-group">
+      <label>Type</label>
+      <select id="typeFilter">
+        <option value="">All</option>
+        <option value="Collier">Necklace</option>
+        <option value="Boucles d'oreilles">Earrings</option>
+        <option value="Bague">Ring</option>
+        <option value="Bracelet">Bracelet</option>
+        <option value="Smart Ring">Smart Ring</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Colour</label>
+      <select id="colorFilter">
+        <option value="">All</option>
+        <option value="Bleu">Blue</option>
+        <option value="Doré">Gold</option>
+        <option value="Argent">Silver</option>
+        <option value="Vert">Green</option>
+        <option value="Rouge">Red</option>
+        <option value="Violet">Purple</option>
+        <option value="Rose">Pink</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Collection</label>
+      <select id="collectionFilter">
+        <option value="">All</option>
+        <option value="Ortyx">Ortyx</option>
+        <option value="Angelic">Angelic</option>
+        <option value="Millenia">Millenia</option>
+        <option value="Stila">Stila</option>
+        <option value="Sky">Sky</option>
+        <option value="Flawyr">Flawyr</option>
+        <option value="Smart Ring">Smart Ring</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="filterProducts()">Filter</button>
+  </section>
+
+  <section class="allProducts">
+    <p class="section-title">Our Collections</p>
+    <div class="section-divider"></div>
+    <div id="product-container"></div>
+  </section>
+
+  <script src="../javascript/home.js" defer></script>
+</body>
+</html>
