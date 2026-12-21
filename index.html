@@ -177,26 +177,39 @@ section,footer{overflow-x:clip}
 #parcours h2{font-size:clamp(56px,8vw,112px)}
 #parcours .hd{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
 #parcours .hd .script{font-size:clamp(46px,5.5vw,76px);color:#5E7238}
-.tl{list-style:none;margin:40px 0 0;padding:34px 0 0;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
-.tl::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--sage),var(--rose))}
-.tl li{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 10px 26px rgba(10,51,35,.07)}
-.tl li::before{content:"✦";position:absolute;left:24px;top:-46px;width:26px;height:26px;display:grid;place-items:center;background:var(--bg);color:var(--rose);font-size:22px}
-.tl li::after{content:"";position:absolute;left:36px;top:-21px;width:2px;height:21px;background:var(--line)}
+.tlw{position:relative;margin-top:40px}
+.tl{list-style:none;margin:0;padding:36px 4px 18px;display:flex;align-items:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--rose) transparent;position:relative}
+.tl::before{content:"";position:absolute;left:0;top:12px;height:2px;width:var(--tw,100%);background:linear-gradient(90deg,var(--sage),var(--rose),var(--sage))}
+.tl li{flex:0 0 clamp(270px,30%,360px);scroll-snap-align:start;position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 22px;box-shadow:0 10px 26px rgba(10,51,35,.07)}
+.tl li::before{content:"✦";position:absolute;left:22px;top:-35px;width:26px;height:26px;display:grid;place-items:center;background:var(--bg);color:var(--rose);font-size:22px}
+.tl li.kf::before{color:#5E7238}
+.tl li::after{content:"";position:absolute;left:34px;top:-11px;width:2px;height:11px;background:var(--line)}
+.tl .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tl .when{display:inline-block;background:var(--night);color:#F7F4D5;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
 .tl .when.now{background:var(--sage);color:#0A3323}
-.tl h3{font-size:clamp(26px,2.6vw,36px);margin:10px 0 2px}
-.tl .where{font-family:'Mrs Saint Delafield',cursive;color:#B86F66;font-size:32px;line-height:1.1;margin:0 0 6px}
-.tl p{margin:0;color:var(--mut)}
-.tl .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tl .tags span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
-@media(max-width:760px){.tl{grid-template-columns:1fr;padding:0 0 0 34px}.tl::before{left:11px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(var(--sage),var(--rose))}.tl li::before{left:-38px;top:18px}.tl li::after{display:none}}
+.tl .kind{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B86F66}
+.tl li.kf .kind{color:#5E7238}
+.tl h3{font-size:clamp(24px,2.2vw,32px);margin:12px 0 2px}
+.tl .where{font-family:'Mrs Saint Delafield',cursive;color:#B86F66;font-size:30px;line-height:1.1;margin:0 0 6px}
+.tl p{margin:0;color:var(--mut);font-size:15px}
+.tl strong{color:var(--ink);font-weight:700}
+.tl .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tl .tags span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.tlnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:13px;color:var(--mut)}
+.tlnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;cursor:pointer}
+.tlnav button:hover,.tlnav button:focus-visible{background:var(--night);color:#fff;outline:none}
+.tl:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+@media(max-width:600px){.tl li{flex-basis:84%}}
 </style>
 <section id="parcours" class="band"><svg class="dc st hide-m" style="right:12%;top:30%;--s:22px;--c:#D3968C;--w:.4s;--d:3.4s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st hide-m" style="right:28%;top:46%;--s:14px;--c:#839958;--w:1.4s;--d:4s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st hide-m" style="right:6%;top:18%;--s:16px;--c:#C9A86A;--w:2s;--d:3s" aria-hidden="true"><use href="#star"/></svg><div class="wrap">
-<div class="hd"><h2>Parcours</h2><span class="script">ma scolarité</span></div>
-<ol class="tl">
-<li><span class="when">2022 – 2025</span><h3>Bac général</h3><p class="where">Centre International de Valbonne</p><p>Spécialités mathématiques et informatique, en internat d’excellence.</p><div class="tags"><span>Mathématiques</span><span>Informatique</span><span>Internat d’excellence</span></div></li>
-<li><span class="when now">2025 – aujourd’hui</span><h3>BUT Science des Données</h3><p class="where">IUT Nice Côte d’Azur</p><p>Université Côte d’Azur, 2e année, parcours Exploration et modélisation statistique : statistiques, programmation, bases de données et informatique décisionnelle, avec beaucoup de projets en équipe.</p><div class="tags"><span>R</span><span>Python</span><span>SQL</span><span>Power BI</span><span>Java</span></div></li>
-</ol>
+<div class="hd"><h2>Parcours</h2><span class="script">formation et expériences</span></div>
+<div class="tlw"><ol class="tl" tabindex="0" aria-label="Frise du parcours, faire glisser">
+<li class="ks"><div class="top"><span class="when">01/2022</span><span class="kind">Stage</span></div><h3>Stage documentaliste</h3><p class="where">La Tête Carrée, Nice</p><p>Recherche, organisation et exploitation de données et d’informations.</p><div class="tags"><span>Recherche documentaire</span><span>Organisation</span></div></li>
+<li class="kf"><div class="top"><span class="when">2022 – 2025</span><span class="kind">Formation</span></div><h3>Bac général</h3><p class="where">Centre International de Valbonne</p><p>Spécialités mathématiques et informatique, option maths expertes, et physique-chimie en première. En <strong>internat d’excellence</strong>.</p><div class="tags"><span>Mathématiques</span><span>Maths expertes</span><span>Informatique</span><span>Physique-chimie</span></div></li>
+<li class="ks"><div class="top"><span class="when">06/2023</span><span class="kind">Stage</span></div><h3>Stage robotique</h3><p class="where">INRIA</p><p>Programmation d’un robot suiveur de ligne et analyse des données de ses capteurs pour améliorer ses performances. Conception d’un prototype de détecteur de pollen.</p><div class="tags"><span>Programmation</span><span>Données capteurs</span><span>Prototype</span></div></li>
+<li class="kf"><div class="top"><span class="when now">2025 – aujourd’hui</span><span class="kind">Formation</span></div><h3>BUT Science des Données</h3><p class="where">IUT Nice Côte d’Azur</p><p>Université Côte d’Azur, 2e année, parcours Exploration et modélisation statistique : statistiques, programmation, bases de données, analyse et visualisation de données, avec beaucoup de projets en équipe.</p><div class="tags"><span>Statistiques</span><span>Régressions</span><span>Analyse exploratoire</span><span>Excel & VBA</span><span>R</span><span>Python</span><span>SQL</span><span>Power BI</span><span>ETL</span><span>Java</span><span>Dataiku</span><span>Git</span></div></li>
+<li class="kx"><div class="top"><span class="when">08/2026</span><span class="kind">Expérience</span></div><h3>Conseillère de vente</h3><p class="where">Galeries Lafayette</p><p>Accueil et conseil client, gestion des stocks et de la caisse. Découverte des enjeux du retail et de l’omnicanal.</p><div class="tags"><span>Relation client</span><span>Gestion des stocks</span><span>Retail</span></div></li>
+</ol><div class="tlnav"><button type="button" aria-label="Étape précédente">←</button><span>fais glisser la frise</span><button type="button" aria-label="Étape suivante">→</button></div></div>
 </div></section>
 
 <style>
@@ -215,12 +228,14 @@ section,footer{overflow-x:clip}
 <section id="competences" class="band"><svg class="dc st hide-m" style="left:96%;top:49%;--s:24px;--c:#B9CC8E;--w:1.0s;--d:4.5s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st " style="left:20%;top:40%;--s:14px;--c:#B9CC8E;--w:1.9s;--d:3.0s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st " style="left:35%;top:68%;--s:18px;--c:#B9CC8E;--w:1.7s;--d:4.3s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st hide-m" style="left:11%;top:9%;--s:14px;--c:#F7F4D5;--w:2.3s;--d:3.7s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st " style="left:24%;top:32%;--s:14px;--c:#F7F4D5;--w:1.4s;--d:2.5s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st " style="left:68%;top:81%;--s:18px;--c:#B9CC8E;--w:2.0s;--d:3.1s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st hide-m" style="left:32%;top:32%;--s:14px;--c:#B9CC8E;--w:1.2s;--d:4.4s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st " style="left:60%;top:74%;--s:18px;--c:#B9CC8E;--w:0.6s;--d:3.3s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st " style="left:15%;top:37%;--s:14px;--c:#F7F4D5;--w:1.7s;--d:3.2s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st hide-m" style="left:45%;top:35%;--s:18px;--c:#F7F4D5;--w:1.7s;--d:3.3s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st " style="left:21%;top:83%;--s:10px;--c:#F3D9D2;--w:0.2s;--d:3.9s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st " style="left:58%;top:87%;--s:10px;--c:#B9CC8E;--w:1.5s;--d:2.9s" aria-hidden="true"><use href="#star"/></svg><div class="wrap">
 <div class="hd"><h2>Compétences</h2><span class="script">ma boîte à outils</span></div>
 <div class="g">
-<div><h3>Langages</h3><ul><li>R</li><li>SQL</li><li>Python</li><li>Java (POO)</li><li>VBA</li><li>HTML · CSS · JS</li></ul></div>
-<div><h3>BI &amp; dataviz</h3><ul><li>Power BI</li><li>Power Query</li><li>Excel avancé</li><li>Tableaux croisés</li><li>R Markdown</li><li>Canva</li></ul></div>
-<div><h3>Bases de données</h3><ul><li>MCD · MLD</li><li>Schéma en étoile</li><li>Schéma en flocon</li><li>ETL</li><li>SQLite</li></ul></div>
-<div><h3>Statistiques</h3><ul><li>Régression</li><li>Corrélation</li><li>Estimation</li><li>Tests d’hypothèse</li><li>Khi-deux</li></ul></div>
+<div><h3>Langages</h3><ul><li>R</li><li>SQL</li><li>Python (pandas, numpy)</li><li>Java (POO)</li><li>VBA</li><li>HTML · CSS · JS</li><li>Node.js · Express</li></ul></div>
+<div><h3>BI &amp; dataviz</h3><ul><li>Power BI</li><li>Power Query</li><li>Excel avancé</li><li>Tableaux croisés</li><li>R Markdown</li><li>Dataiku</li><li>Canva</li></ul></div>
+<div><h3>Bases de données</h3><ul><li>MCD · MLD</li><li>Schéma en étoile</li><li>Schéma en flocon</li><li>ETL</li><li>SQLite</li><li>BigQuery</li></ul></div>
+<div><h3>Statistiques</h3><ul><li>Analyse exploratoire</li><li>Régression</li><li>Corrélation</li><li>Estimation</li><li>Tests d’hypothèse</li><li>Khi-deux</li></ul></div>
 <div><h3>Gestion de projet</h3><ul><li>Scrum</li><li>Jira</li><li>Scrum Master</li><li>Travail en équipe</li><li>Git · GitHub</li></ul></div>
 <div><h3>Communication</h3><ul><li>Data storytelling</li><li>Infographies</li><li>Affiches</li><li>Présentations orales</li><li>Analyse SWOT</li></ul></div>
+<div><h3>IA générative</h3><ul><li>API LLM (Claude, Gemini)</li><li>Prompt engineering</li><li>LangChain (notions)</li><li>Agents de code</li></ul></div>
+<div><h3>Qualités</h3><ul><li>Esprit analytique</li><li>Esprit critique</li><li>Rigueur</li><li>Résolution de problèmes</li><li>Créativité</li></ul></div>
 </div>
 </div></section>
 
@@ -565,9 +580,9 @@ figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
 <div class="hd"><h2>Engagements</h2><span class="script">en dehors des cours</span>
 <p>Les associations dans lesquelles je m’investis, parce qu’aider les autres compte autant pour moi que les données.</p></div>
 <div class="eng">
-<article><span class="when now">Aujourd’hui</span><h3>AFEV</h3><p class="role">marraine</p><p>J’accompagne un lycéen dans son parcours.</p></article>
-<article><span class="when now">Aujourd’hui</span><h3>ESN Nice</h3><p class="role">pôle événementiel</p><p>L’association des étudiants Erasmus : j’aide à organiser les événements pour les étudiants internationaux.</p></article>
-<article><span class="when">2022 – 2025</span><h3>Amnesty International</h3><p class="role">membre</p><p>Trois ans d’engagement pour la défense des droits humains.</p></article>
+<article><span class="when now">Aujourd’hui</span><h3>AFEV</h3><p class="role">marraine</p><p>J’accompagne un lycéen dans son parcours : tutorat en maths et aide aux devoirs.</p></article>
+<article><span class="when now">Aujourd’hui</span><h3>ESN Nice</h3><p class="role">pôle événementiel</p><p>Organisation d’événements culturels, festifs et de voyages pour l’intégration des étudiants internationaux.</p></article>
+<article><span class="when">2022 – 2025</span><h3>Amnesty International</h3><p class="role">membre</p><p>Actions de sensibilisation aux droits humains, en équipe.</p></article>
 </div>
 </div></section>
 
@@ -712,7 +727,7 @@ add('.chap','l');
 document.querySelectorAll('.pj').forEach(p=>{const f=p.classList.contains('flip');const t=p.querySelector('.tx'),v=p.querySelector('.vis');if(t){t.classList.add('rv',f?'r':'l')}if(v){v.classList.add('rv',f?'l':'r');v.style.setProperty('--dl','.15s')}});
 add('.kpi > div','z',3);
 document.querySelectorAll('.rail figure').forEach((e,i)=>{e.classList.add('rv','tilt');e.style.setProperty('--rt',(i%2?-5:5)+'deg');e.style.setProperty('--dl',(i%4*0.1)+'s')});
-add('.eng article','',3);add('.tl li','',2);add('#contact img','z');add('#contact li','',3);
+add('.eng article','',3);add('.tl li','',3);add('#contact img','z');add('#contact li','',3);
 const els=document.querySelectorAll('.rv');
 if(calm){els.forEach(e=>e.classList.add('in'));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
@@ -739,6 +754,17 @@ document.querySelectorAll('.full').forEach(b=>b.addEventListener('click',()=>{la
 lb.querySelector('button').addEventListener('click',close);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});})();
+</script>
+<script>
+(()=>{const tl=document.querySelector('.tl');if(!tl)return;const nav=document.querySelector('.tlnav');
+const setW=()=>tl.style.setProperty('--tw',tl.scrollWidth+'px');setW();addEventListener('resize',setW);
+const step=()=>tl.querySelector('li').offsetWidth+22;
+nav.children[0].onclick=()=>tl.scrollBy({left:-step()});nav.children[2].onclick=()=>tl.scrollBy({left:step()});
+tl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();tl.scrollBy({left:step()})}if(e.key==='ArrowLeft'){e.preventDefault();tl.scrollBy({left:-step()})}});
+let down=false,x0,s0;tl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;x0=e.clientX;s0=tl.scrollLeft;tl.style.scrollSnapType='none';tl.style.cursor='grabbing'});
+addEventListener('pointermove',e=>{if(down){tl.scrollLeft=s0-(e.clientX-x0)}});
+addEventListener('pointerup',()=>{if(down){down=false;tl.style.scrollSnapType='';tl.style.cursor=''}});
+})();
 </script>
 </body>
 </html>
