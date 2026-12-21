@@ -98,7 +98,7 @@ section,footer{overflow-x:clip}
 <div id="prog" aria-hidden="true"></div>
 <header><nav aria-label="Menu">
 <a class="logo" href="#top">Maryam</a>
-<a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#engagements">Engagements</a><a href="#regards">Regards</a><a href="#contact">Contact</a>
+<a href="#apropos">À propos</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#engagements">Engagements</a><a href="#regards">Regards</a><a href="#contact">Contact</a>
 </nav></header>
 
 <style>
@@ -167,8 +167,35 @@ section,footer{overflow-x:clip}
 <div><b>4</b><span>langues parlées</span></div>
 <div><b>5+</b><span>projets en équipe</span></div>
 </div>
-<div class="lang"><span>Français · langue maternelle</span><span>Espagnol · C2</span><span>Anglais · C1</span><span>Catalan · A1</span></div>
+<div class="lang"><span>Français · langue maternelle</span><span>Espagnol · B2</span><span>Anglais · C1</span><span>Catalan · A1</span></div>
 </div>
+</div></section>
+
+<style>
+#parcours{position:relative;overflow:hidden}
+#parcours .wrap{position:relative;z-index:1}
+#parcours h2{font-size:clamp(56px,8vw,112px)}
+#parcours .hd{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
+#parcours .hd .script{font-size:clamp(46px,5.5vw,76px);color:#5E7238}
+.tl{list-style:none;margin:34px 0 0;padding:0 0 0 34px;position:relative;max-width:820px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--rose),var(--sage))}
+.tl li{position:relative;padding:0 0 34px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"✦";position:absolute;left:-34px;top:-2px;width:24px;height:24px;display:grid;place-items:center;background:var(--bg);color:var(--rose);font-size:20px}
+.tl .when{display:inline-block;background:var(--night);color:#F7F4D5;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.tl .when.now{background:var(--sage);color:#0A3323}
+.tl h3{font-size:clamp(26px,3vw,38px);margin:10px 0 2px}
+.tl .where{font-family:'Mrs Saint Delafield',cursive;color:#B86F66;font-size:32px;line-height:1.1;margin:0 0 6px}
+.tl p{margin:0;color:var(--mut);max-width:62ch}
+.tl .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tl .tags span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+</style>
+<section id="parcours" class="band"><svg class="dc lo hide-m" viewBox="0 0 160 120" style="right:6%;bottom:60px;--s:260px;--r:4deg;--w:.6s" aria-hidden="true"><use href="#lotus"/></svg><svg class="dc st hide-m" style="right:12%;top:30%;--s:22px;--c:#D3968C;--w:.4s;--d:3.4s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st hide-m" style="right:28%;top:46%;--s:14px;--c:#839958;--w:1.4s;--d:4s" aria-hidden="true"><use href="#star"/></svg><svg class="dc st hide-m" style="right:6%;top:18%;--s:16px;--c:#C9A86A;--w:2s;--d:3s" aria-hidden="true"><use href="#star"/></svg><div class="wrap">
+<div class="hd"><h2>Parcours</h2><span class="script">ma scolarité</span></div>
+<ol class="tl">
+<li><span class="when now">2025 – aujourd’hui</span><h3>BUT Science des Données</h3><p class="where">IUT Nice Côte d’Azur</p><p>Université Côte d’Azur, 2e année, parcours Exploration et modélisation statistique : statistiques, programmation, bases de données et informatique décisionnelle, avec beaucoup de projets en équipe.</p><div class="tags"><span>R</span><span>Python</span><span>SQL</span><span>Power BI</span><span>Java</span></div></li>
+<li><span class="when">2022 – 2025</span><h3>Bac général</h3><p class="where">Centre International de Valbonne</p><p>Spécialités mathématiques et informatique, en internat d’excellence.</p><div class="tags"><span>Mathématiques</span><span>Informatique</span><span>Internat d’excellence</span></div></li>
+</ol>
 </div></section>
 
 <style>
@@ -684,7 +711,7 @@ add('.chap','l');
 document.querySelectorAll('.pj').forEach(p=>{const f=p.classList.contains('flip');const t=p.querySelector('.tx'),v=p.querySelector('.vis');if(t){t.classList.add('rv',f?'r':'l')}if(v){v.classList.add('rv',f?'l':'r');v.style.setProperty('--dl','.15s')}});
 add('.kpi > div','z',3);
 document.querySelectorAll('.rail figure').forEach((e,i)=>{e.classList.add('rv','tilt');e.style.setProperty('--rt',(i%2?-5:5)+'deg');e.style.setProperty('--dl',(i%4*0.1)+'s')});
-add('.eng article','',3);add('#contact img','z');add('#contact li','',3);
+add('.eng article','',3);add('.tl li','l',2);add('#contact img','z');add('#contact li','',3);
 const els=document.querySelectorAll('.rv');
 if(calm){els.forEach(e=>e.classList.add('in'));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
