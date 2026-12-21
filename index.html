@@ -111,7 +111,12 @@ section,footer{overflow-x:clip}
 #top .tags span{background:var(--paper);border:1px solid var(--line);padding:8px 14px;border-radius:99px}
 #top .side{position:absolute;z-index:3;right:0;top:clamp(150px,24vw,330px);max-width:230px;font-size:15px;color:var(--mut);text-align:right}
 #top .side b{color:var(--ink)}
-@media(max-width:720px){#top .side{display:none}#top .tags{justify-content:center}#top .tags span{font-size:13px;padding:6px 10px}}
+#top .side p{margin:0}
+#top .side .chips{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:16px}
+#top .side .chips span{background:var(--paper);border:1px solid var(--line);padding:6px 13px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink)}
+#top .tags .l{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#top .tags{align-items:flex-end}
+@media(max-width:720px){#top .side{display:none}#top .tags{justify-content:center}#top .tags .l{display:contents}#top .tags span{font-size:13px;padding:6px 10px}}
 @media(max-width:560px){#top .tags{display:none}}
 </style>
 <section id="top">
@@ -120,8 +125,8 @@ section,footer{overflow-x:clip}
 <h1>Portfolio</h1>
 <span class="who script">Maryam Zaabati</span>
 <img class="cut" src="img/ph-salon.jpg" alt="Maryam Zaabati Bouhriz dans un salon blanc et doré">
-<p class="side"><b>BUT Science des Données</b><br>2e année, parcours Exploration et modélisation statistique · Université Côte d’Azur</p>
-<div class="tags"><span>Statistique</span><span>Business intelligence</span><span>Data visualisation</span></div>
+<div class="side"><p><b>BUT Science des Données</b><br>2e année, parcours Exploration et modélisation statistique · Université Côte d’Azur</p><div class="chips"><span>Statistique</span><span>Business intelligence</span><span>Data visualisation</span></div></div>
+
 </div>
 </section>
 
